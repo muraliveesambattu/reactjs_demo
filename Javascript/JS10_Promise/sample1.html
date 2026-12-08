@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        var users = [];
+
+        function getUsersFromServer() {
+            function displayUsers() {
+                console.log(users);
+            }
+            var xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    users = JSON.parse(xhr.responseText);
+                    displayUsers();
+                    getEmployeesFromServer(displayUsers)
+                }
+            }
+            xhr.open("GET", "http://localhost:3000/users", true);
+            xhr.send();
+        }
+
+// displayUsers() 
+
+
+function getEmployeesFromServer(displayUsers){
+    displayUsers()
+}
+        getUsersFromServer();// Involved Asynchronous Behavior
+
+
+        // CallBack 
+        // Promise
+        // Asycn Await 
+    </script>
+</body>
+
+</html>

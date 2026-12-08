@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // A promise is an Object which can help you to fecilitate to handle Success & Failure 
+
+        // function ihavePromise() {
+        //     return new Promise(function (success, failure) {
+
+        //     })
+        // }
+
+        // ihavePromise()
+        //     .then(function (){})
+        //     .catch(function (){})
+
+
+        function getDataFromServer() {
+            return new Promise(function (resolve, reject) {
+                var getData = new XMLHttpRequest();
+                getData.onreadystatechange = function () {
+                    if (getData.readyState == 4 && getData.status == 200) {
+                        resolve(JSON.parse(getData.responseText));
+                    } else if (getData.readyState == 4 && getData.status != 200) {
+                        reject("Error While Fetching Data from Server");
+                    }
+                }
+                getData.open("GET", "http://localhost:3000/users", true);
+                getData.send();
+            })
+        }
+
+        // getDataFromServer()
+        //     .then(function (data) {
+        //         console.log(data);
+        //     }).catch(function (error) {
+        //         console.log(error);
+        //     })
+
+        // Rules to use Async & Await 
+
+        // 1. await can be used to a function which returns the promise 
+        // 2. that function which have await keyword should start with async  
+
+        async function handleAsyncfunc() {
+            var result = await getDataFromServer();
+            console.log(result);
+        }
+
+        handleAsyncfunc() 
+    </script>
+</body>
+
+</html>

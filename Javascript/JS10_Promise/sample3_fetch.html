@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // function getDataFromServer(){
+        //     fetch("http://localhost:3000/users").then(function (res){
+        //         return res.json()
+        //     }).then((data)=>{
+        //         console.log(data);
+        //     })
+        // }
+
+        async function getDataFromServer() {
+            var result = await fetch("http://localhost:3000/users");
+            var data = await result.json();
+            console.log(data);
+        }
+
+        getDataFromServer()
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let person = {
+            fname: "Kiran",
+            lname: "Kumar",
+            email: "kiran@gmail.com",
+            mobile: 9663856625,
+            subjects: ["HTML", "CSS", "JS", "ReactJS"],
+            address: {
+                houseNo: 20,
+                city: "Bangalore"
+            }
+        }
+        let friends = ["Ram", "Ravi", "Sam", "Kumar"]
+
+        // console.log(person.fname);
+        // console.log(person.lname);
+
+        let { fname, lname, mobile, subjects, address } = person
+
+        // console.log(fname);
+        // console.log(lname);
+        console.log(mobile);
+        console.log(subjects);
+        console.log(address);
+
+
+        let [p1, p2, p3] = friends
+
+        console.log(p1);
+        console.log(p2);
+    </script>
+</body>
+
+</html>

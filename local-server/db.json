@@ -1,0 +1,52 @@
+{
+  "users": [
+    {
+      "firstname": "Murali",
+      "lastname": "Veesambattu",
+      "email": "murali.veesambattu@gmail.com",
+      "id": 1
+    },
+    {
+      "firstname": "SEKHAR-New",
+      "lastname": "PARK",
+      "email": "vmurali100@gmail.com",
+      "id": 2
+    },
+    {
+      "firstname": "Murali1",
+      "lastname": "V",
+      "email": "vmurali101@gmail.com",
+      "id": 3
+    },
+    {
+      "firstname": "Murali-2",
+      "lastname": "V",
+      "email": "vmurali102@gmail.com",
+      "id": 4
+    },
+    {
+      "firstname": "Murali-3",
+      "lastname": "V",
+      "email": "vmurali103@gmail.com",
+      "id": 5
+    },
+    {
+      "firstname": "Murali-4",
+      "lastname": "V",
+      "email": "vmurali104@gmail.com",
+      "id": 6
+    },
+    {
+      "firstname": "VVVV",
+      "lastname": "Murali",
+      "email": "vmurali105@gmail.com",
+      "id": 7
+    },
+    {
+      "firstname": "Leelavathi",
+      "lastname": "VMR",
+      "email": "vmurali111@gmail.com",
+      "id": 8
+    }
+  ]
+}

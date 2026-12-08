@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button onclick="createUser()">Create User</button>
+    <button onclick="deleteUser()">Delete User</button>
+    <button onclick="updateUser()">Update User</button>
+    <script>
+        // Asyncronous Jascript And XML 
+
+        // function getUsersFromServer(){
+        //     var getUsers = new XMLHttpRequest() ;
+        //     getUsers.onreadystatechange = function (){
+        //         if(getUsers.readyState == 4 && getUsers.status == 200){
+        //             var users = JSON.parse(getUsers.responseText);
+        //             console.log(users);
+        //         }
+        //     }
+        //     getUsers.open("GET","http://localhost:3000/users");
+        //     getUsers.send()
+        // }
+
+        // getUsersFromServer();
+
+        function createUser() {
+            var user = {
+                name: "Sam",
+                email: "sam@gmail.com"
+            }
+
+            var createUser = new XMLHttpRequest();
+            createUser.onreadystatechange = function (){
+                if(createUser.readyState == 4 && createUser.status == 201){
+                    var newUser = JSON.parse(createUser.responseText);
+                    console.log(newUser);
+                }
+            }
+
+            createUser.open("POST","http://localhost:3000/users");
+            createUser.setRequestHeader("Content-Type","application/json");
+            createUser.send(JSON.stringify(user));
+
+            // fetch("http://localhost:3000/users").then();
+            // fetch("http://localhost:3000/users",{method:"POST"})
+            // fetch("http://localhost:3000/users/2",{method:"PUT"})
+            // fetch("http://localhost:3000/users",{method:"DELETE"})
+        }
+
+        // createUser();
+
+        // function deleteUser(){
+        //     var deleteUser = new XMLHttpRequest();
+        //     deleteUser.onreadystatechange = function (){
+        //         if(deleteUser.readyState == 4 && deleteUser.status == 200){
+        //             console.log("User deleted successfully");
+        //         }
+        //     }
+        //     deleteUser.open("DELETE","http://localhost:3000/users/3");
+        //     deleteUser.send();
+        // }
+
+        // function updateUser(){
+        //     var newUser = {
+        //         name: "muralil",
+        //         email: "murali@gmail.com"
+        //     }
+        //     var updateUser = new XMLHttpRequest();
+        //     updateUser.onreadystatechange = function (){
+        //         if(updateUser.readyState == 4 && updateUser.status == 200){
+        //             var updatedUser = JSON.parse(updateUser.responseText);
+        //             console.log(updatedUser);
+        //         }
+        //     }
+        //     updateUser.open("PUT","http://localhost:3000/users/2")
+        //     updateUser.setRequestHeader("Content-Type","application/json");
+        //     updateUser.send(JSON.stringify(newUser))
+        // }
+    </script>
+</body>
+
+</html>

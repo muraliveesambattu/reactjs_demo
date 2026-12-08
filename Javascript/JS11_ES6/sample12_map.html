@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // var myMapDemo = new Map();
+        // myMapDemo.set("fname", "Murali")
+        // myMapDemo.set("lname", "Krishna")
+
+        // console.log(myMapDemo.get("fname"));
+
+        // let friends = ["Ram", "Ravi", "Sam", "Kumar", "Ram", "Ravi"]
+
+        // let newFriends = new Set(friends)
+
+        // console.log(newFriends);
+
+        // let newKey = Symbol("fname");
+
+        // let person = {
+        //     [newKey]:"Ram"
+        // }
+
+        // console.log(person);
+
+        // function showSomeNumbers (){
+        //     console.log(1);
+        //     console.log(2);
+        //     console.log(3);
+        // }
+        function* showSomeNumbers (){
+           yield 1;
+           yield 2;
+           yield 3;
+        }
+
+        let nums = showSomeNumbers();
+        console.log(nums.next().value);
+        console.log(nums.next().value);
+        console.log(nums.next().value);
+    </script>
+</body>
+
+</html>

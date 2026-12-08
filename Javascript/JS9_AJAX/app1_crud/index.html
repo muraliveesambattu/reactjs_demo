@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form>
+        <label for="firstname">First Name:</label>
+        <input type="text" id="firstname" name="firstname" required>
+        <br><br>
+
+        <label for="lastname">Last Name:</label>
+        <input type="text" id="lastname" name="lastname" required>
+        <br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br><br>
+
+        <!-- <button type="button" onclick="createUser()">Submit</button> -->
+        <button type="submit">Submit</button>
+    </form>
+
+    <hr>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody id="userTableBody">
+            <!-- User rows will be dynamically added here -->
+        </tbody>
+    </table>
+
+    <script>
+        // function createUser(){
+        //     console.log("CreateUser Called !!!");
+        // var user = {
+        //     firstname: document.getElementById("firstname").value,
+        //     lastname: document.getElementById("lastname").value,
+        //     email: document.getElementById("email").value
+        // }
+
+        // var postUser = new XMLHttpRequest();
+        // postUser.onreadystatechange = function (){
+        //     if(postUser.readyState == 4 && postUser.status == 201){
+        //         var newUser = JSON.parse(postUser.responseText);
+        //         console.log(newUser);
+        //     }
+        // }
+        // postUser.open("POST","http://localhost:3000/users");
+        // postUser.setRequestHeader("Content-Type","application/json");
+        // postUser.send(JSON.stringify(user));
+        // }
+
+        document.querySelector("form").onsubmit = function (event) {
+            event.preventDefault();
+            var user = {
+                firstname: document.getElementById("firstname").value,
+                lastname: document.getElementById("lastname").value,
+                email: document.getElementById("email").value
+            }
+
+            var postUser = new XMLHttpRequest();
+            postUser.onreadystatechange = function () {
+                if (postUser.readyState == 4 && postUser.status == 201) {
+                    var newUser = JSON.parse(postUser.responseText);
+                    getUsersFromServer();
+                    document.querySelector("form").reset();
+                    console.log(newUser);
+                }
+            }
+            postUser.open("POST", "http://localhost:3000/users");
+            postUser.setRequestHeader("Content-Type", "application/json");
+            postUser.send(JSON.stringify(user));
+        }
+
+        var users = []
+        function getUsersFromServer() {
+            var getUsers = new XMLHttpRequest();
+            getUsers.onreadystatechange = function () {
+                if (getUsers.readyState == 4 && getUsers.status == 200) {
+                    users = JSON.parse(getUsers.responseText);
+                    var userTableBody = document.getElementById("userTableBody");
+                    userTableBody.innerHTML = "";
+                    users.forEach(function (user) {
+                        var row = document.createElement("tr");
+                        // row.innerHTML = "<td>" + user.firstname + "</td><td>" + user.lastname + "</td><td>" + user.email + "</td>";
+                        row.innerHTML = `
+                            <td>${user.firstname}</td>
+                            <td>${user.lastname}</td>
+                            <td>${user.email}</td>
+                            <td><button onclick="editUser(${user.id})">Edit</button></td>
+                            <td><button onclick="deleteUser(${user.id})">Delete</button></td>
+                            `
+                        userTableBody.appendChild(row);
+                    });
+                }
+            }
+            getUsers.open("GET", "http://localhost:3000/users");
+            getUsers.send();
+        }
+
+        getUsersFromServer();
+
+        function deleteUser(id) {
+            var deleteUser = new XMLHttpRequest();
+            deleteUser.onreadystatechange = function () {
+                if (deleteUser.readyState == 4 && deleteUser.status == 200) {
+                    console.log("User Deleted Successfully");
+                    getUsersFromServer();
+                }
+            }
+            deleteUser.open("DELETE", "http://localhost:3000/users/" + id);
+            deleteUser.send();
+            console.log("Delete User Called !!!");
+        }
+
+        function editUser(id) {
+            var getUser = new XMLHttpRequest();
+            getUser.onreadystatechange = function () {
+                if (getUser.readyState == 4 && getUser.status == 200) {
+                    var user = JSON.parse(getUser.responseText);
+                    document.getElementById("firstname").value = user.firstname;
+                    document.getElementById("lastname").value = user.lastname;
+                    document.getElementById("email").value = user.email;
+
+                    // Change the form submit button to update
+                    var submitButton = document.querySelector("form button[type='submit']");
+                    submitButton.textContent = "Update";
+                    submitButton.onclick = function (event) {
+                        event.preventDefault();
+                        updateUser(id);
+                    }
+                }
+            }
+            getUser.open("GET", "http://localhost:3000/users/" + id);
+            getUser.send();
+        }
+
+        // document.querySelector("ul").onclick = function (event) {
+        //     var clickedElement = event.target;
+        //     var clickedElementParent = event.target.parentNode;
+        //     clickedElementParent.removeChild(clickedElement)
+        // }
+
+        function updateUser(id){
+            var updateUserInfo = new XMLHttpRequest();
+            var user = {
+                firstname: document.getElementById("firstname").value,
+                lastname: document.getElementById("lastname").value,
+                email: document.getElementById("email").value
+            }
+
+            updateUserInfo.onreadystatechange = function (){
+                
+                if(updateUserInfo.readyState == 4 && updateUserInfo.status == 200){
+                    console.log("User Updated Successfully");
+                    getUsersFromServer();
+                    // Reset the form and button
+                    document.querySelector("form").reset();
+                    var submitButton = document.querySelector("form button[type='submit']");
+                    submitButton.textContent = "Submit";
+                    submitButton.onclick = function (event) {
+                        event.preventDefault();
+                        createUser();
+                    }
+                }
+            }
+            updateUserInfo.open("PUT","http://localhost:3000/users/"+id);
+            updateUserInfo.setRequestHeader("Content-Type","application/json");
+            updateUserInfo.send(JSON.stringify(user));
+        }
+        // function createUser(){
+        //     var user = {
+        //         firstname: document.getElementById("firstname").value,
+        //         lastname: document.getElementById("lastname").value,
+        //         email: document.getElementById("email").value
+        //     }
+
+        //     var postUser = new XMLHttpRequest();
+        //     postUser.onreadystatechange = function (){
+        //         if(postUser.readyState == 4 && postUser.status == 201){
+        //             var newUser = JSON.parse(postUser.responseText);
+        //             console.log(newUser);
+        //             getUsersFromServer();
+        //             document.querySelector("form").reset();
+        //         }
+        //     }
+        //     postUser.open("POST","http://localhost:3000/users");
+        //     postUser.setRequestHeader("Content-Type","application/json");
+        //     postUser.send(JSON.stringify(user));
+        // }
+   
+   </script>
+</body>
+
+</html>
