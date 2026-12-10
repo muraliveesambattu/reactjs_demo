@@ -1,4 +1,6 @@
 import React, { Component } from 'react'
+import UserForm from './UserForm';
+import UsersTable from './UsersTable';
 
 export default class Users extends Component {
     constructor(props) {
@@ -82,43 +84,20 @@ export default class Users extends Component {
     }
     render() {
         const { users } = this.state
-        const { fname, lname, email } = this.state.user
         return (
             <div>
-
-                <form>
-                    <label htmlFor="">First Name :</label>
-                    <input type="text" name="fname" onChange={(event) => { this.handleChange(event) }} value={fname} /> <br />
-                    <label htmlFor="">Last Name :</label>
-                    <input type="text" name="lname" onChange={(event) => { this.handleChange(event) }} value={lname} /> <br />
-                    <label htmlFor="">Email :</label>
-                    <input type="text" name="email" onChange={(event) => { this.handleChange(event) }} value={email} /> <br />
-                    {this.state.editIndex == null ? <button type='button' onClick={this.handleSubmit}>Create</button> : <button type='button' onClick={this.handleUpdate}>Update</button>}
-
-                </form>
-
-                <table border={1}>
-                    <thead>
-                        <tr>
-                            <th>First Name</th>
-                            <th>Last Name</th>
-                            <th>Email</th>
-                            <th>Edit</th>
-                            <th>Delete</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {users.map((user, index) => <tr>
-                            <td>{user.fname}</td>
-                            <td>{user.lname}</td>
-                            <td>{user.email}</td>
-                            <td>
-                                <button onClick={() => { this.handleEdit(user, index) }}>Edit</button>
-                            </td>
-                            <td><button onClick={() => { this.handleDelete(index) }}>Delete</button></td>
-                        </tr>)}
-                    </tbody>
-                </table>
+                <UserForm 
+                    user={this.state.user} 
+                    editIndex={this.state.editIndex} 
+                    handleChange={this.handleChange} 
+                    handleSubmit={this.handleSubmit}
+                    handleUpdate={this.handleUpdate}
+                    />
+                <UsersTable 
+                    users={this.state.users}
+                    handleEdit={this.handleEdit}
+                    handleDelete={this.handleDelete}
+                    />
             </div>
         )
     }
