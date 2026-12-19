@@ -13,22 +13,10 @@
       "id": 2
     },
     {
-      "firstname": "Murali1",
-      "lastname": "V",
+      "firstname": "Murali Krishna",
+      "lastname": "VMR",
       "email": "vmurali101@gmail.com",
       "id": 3
-    },
-    {
-      "firstname": "Murali-2",
-      "lastname": "V",
-      "email": "vmurali102@gmail.com",
-      "id": 4
-    },
-    {
-      "firstname": "Murali-3",
-      "lastname": "V",
-      "email": "vmurali103@gmail.com",
-      "id": 5
     },
     {
       "firstname": "Murali-4",
@@ -37,16 +25,10 @@
       "id": 6
     },
     {
-      "firstname": "VVVV",
-      "lastname": "Murali",
-      "email": "vmurali105@gmail.com",
+      "firstname": "Ashok",
+      "lastname": "Kumar SS",
+      "email": "ashok@gmail.com",
       "id": 7
-    },
-    {
-      "firstname": "Leelavathi",
-      "lastname": "VMR",
-      "email": "vmurali111@gmail.com",
-      "id": 8
     }
   ]
 }

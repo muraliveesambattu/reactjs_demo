@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        console.log(this);
+
+        var sayHello = function () {
+            console.log(this);
+        }
+
+        sayHello();
+
+        function HelloStudent(fname, lname) {
+            console.log(this);
+            this.fname = fname;
+            this.lname = lname;
+        }
+
+        var newStudent = new HelloStudent("Murali", "Krishna")
+
+        var newStudent2 = {
+            fname: "ram",
+            lname: "KK",
+            // fullName: function () {
+            //     return this.fname + " " + this.lname
+            // }
+            fullName: () => {
+                return this.fname + " " + this.lname
+            }
+        }
+
+        console.log(newStudent2.fullName());
+    </script>
+</body>
+
+</html>
